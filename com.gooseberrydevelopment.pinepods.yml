@@ -10,6 +10,14 @@ finish-args:
   - --share=ipc
   - --socket=pulseaudio
   - --share=network
+  # Tray icon
+  - --talk-name=org.kde.StatusNotifierWatcher
+  # New-episode and download notifications
+  - --talk-name=org.freedesktop.Notifications
+  # Sign-in kept in the system keychain (falls back to a file without it)
+  - --talk-name=org.freedesktop.secrets
+  # Media keys on Linux (MPRIS)
+  - --own-name=org.mpris.MediaPlayer2.pinepods
 
 modules:
   - shared-modules/libappindicator/libappindicator-gtk3-12.10.json
@@ -17,13 +25,18 @@ modules:
     buildsystem: simple
     sources:
       - type: file
-        url: https://github.com/madeofpendletonwool/PinePods/releases/download/0.7.9/Pinepods_0.7.9_amd64.deb
-        sha256: f737e28afcdb2bcd39d4206d36ddb013e5a176fc6aca8976623fbab49c0802c8
+        path: com.gooseberrydevelopment.pinepods.metainfo.xml
+      - type: file
+        url: https://raw.githubusercontent.com/madeofpendletonwool/PinePods/0.9.3/LICENSE
+        sha256: 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+      - type: file
+        url: https://github.com/madeofpendletonwool/PinePods/releases/download/0.9.3/Pinepods_0.9.3_amd64.deb
+        sha256: 43e0c1db93f8465a8ed4f6ffa5af4347781bb832fe2b8556d3e2448246773220
         only-arches: [x86_64]
         dest-filename: pinepods.deb
       - type: file
-        url: https://github.com/madeofpendletonwool/PinePods/releases/download/0.7.9/Pinepods_0.7.9_arm64.deb
-        sha256: 615bc20e5e234965a485fdd345904576e42be00cd6ae19bd1ff8f0df27f6d854
+        url: https://github.com/madeofpendletonwool/PinePods/releases/download/0.9.3/Pinepods_0.9.3_arm64.deb
+        sha256: 744e42e0f4ab0a0ebc8d5160032528edb6addcbdc6f20f5f8308ba7290699611
         only-arches: [aarch64]
         dest-filename: pinepods.deb
     build-commands:
@@ -43,15 +56,13 @@ modules:
           ls -la
           exit 1
         fi
-      - desktop-file-edit --set-icon=com.gooseberrydevelopment.pinepods --set-key=Exec --set-value=app usr/share/applications/Pinepods.desktop
+      - desktop-file-edit --set-icon=com.gooseberrydevelopment.pinepods --set-key=Exec --set-value='app %u' usr/share/applications/Pinepods.desktop
       - mkdir -p /app/bin
       - cp -r usr/bin/* /app/bin
       - install -Dm644 usr/share/icons/hicolor/32x32/apps/app.png /app/share/icons/hicolor/32x32/apps/com.gooseberrydevelopment.pinepods.png
       - install -Dm644 usr/share/icons/hicolor/128x128/apps/app.png /app/share/icons/hicolor/128x128/apps/com.gooseberrydevelopment.pinepods.png
       - install -Dm644 usr/share/icons/hicolor/256x256@2/apps/app.png /app/share/icons/hicolor/256x256@2/apps/com.gooseberrydevelopment.pinepods.png
       - install -Dm644 usr/share/applications/Pinepods.desktop /app/share/applications/com.gooseberrydevelopment.pinepods.desktop
-      - install -Dm644 usr/share/metainfo/com.gooseberrydevelopment.pinepods.metainfo.xml /app/share/metainfo/com.gooseberrydevelopment.pinepods.metainfo.xml
-      # Copy missing license file from the libdbusmenu module
-      - mkdir -p /app/share/licenses/${FLATPAK_ID}/pinepods/
-      - cp /app/share/licenses/${FLATPAK_ID}/libdbusmenu/COPYING-GPL3 /app/share/licenses/${FLATPAK_ID}/pinepods/COPYING
+      - install -Dm644 com.gooseberrydevelopment.pinepods.metainfo.xml /app/share/metainfo/com.gooseberrydevelopment.pinepods.metainfo.xml
+      - install -Dm644 LICENSE /app/share/licenses/${FLATPAK_ID}/pinepods/COPYING
 
