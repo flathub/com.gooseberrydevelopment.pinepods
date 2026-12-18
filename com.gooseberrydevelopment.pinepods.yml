@@ -12,12 +12,6 @@ finish-args:
   - --share=network
   # Tray icon
   - --talk-name=org.kde.StatusNotifierWatcher
-  # New-episode and download notifications
-  - --talk-name=org.freedesktop.Notifications
-  # Sign-in kept in the system keychain (falls back to a file without it)
-  - --talk-name=org.freedesktop.secrets
-  # Media keys on Linux (MPRIS)
-  - --own-name=org.mpris.MediaPlayer2.pinepods
 
 modules:
   - shared-modules/libappindicator/libappindicator-gtk3-12.10.json
