@@ -18,8 +18,11 @@ modules:
   - name: pinepods-client
     buildsystem: simple
     sources:
+      # Upstream metainfo. The 0.9.3 deb ships an outdated copy; from the next
+      # release it comes from the deb at usr/share/metainfo.
       - type: file
-        path: com.gooseberrydevelopment.pinepods.metainfo.xml
+        url: https://raw.githubusercontent.com/madeofpendletonwool/PinePods/07e4097933ad83608cc12b4a057b57ff9e4741e1/web/src-tauri/com.gooseberrydevelopment.pinepods.metainfo.xml
+        sha256: eb4ce432c3fc3f9b85f7e67ba50fe7059e4225e89dac38ce5f08390bda6cc7da
       - type: file
         url: https://raw.githubusercontent.com/madeofpendletonwool/PinePods/0.9.3/LICENSE
         sha256: 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
